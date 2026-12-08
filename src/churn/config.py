@@ -24,3 +24,11 @@ BOOLEAN_COLS = [
     "has_internet",
 ]
 FEATURES = CATEGORICAL_COLS + NUMERIC_COLS + BOOLEAN_COLS
+
+MODELS_DIR = ROOT / "models"
+MODEL_PATH = MODELS_DIR / "churn_model.joblib"
+DECISION_THRESHOLD = 0.5
+
+MLFLOW_TRACKING_URI = f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}"
+MLFLOW_ARTIFACTS_DIR = ROOT / "mlartifacts"
+EXPERIMENT_NAME = "churn"

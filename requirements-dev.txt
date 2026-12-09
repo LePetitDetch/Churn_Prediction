@@ -8,3 +8,4 @@ jupyterlab
 ipykernel
 pytest
 ruff
+httpx2

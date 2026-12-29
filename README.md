@@ -109,7 +109,7 @@ The response contains the churn probability, the decision and the threshold used
 
 - **Raw layer untouched**: ingestion copies the source as text. All cleaning lives in dbt, so any transformation can be fixed and replayed without re-ingesting.
 - **One cleaning step, tested**: data quality tests (uniqueness, accepted values, not null) run on every `dbt build`.
-- **No tuning on the test set**: hyperparameters are chosen with stratified 5-fold cross-validation on the training set only. The test set is used once, at the end.
+- **No tuning on the test set**: hyperparameters are chosen with stratified 5-fold cross-validation on the training set only. The test set is never used for tuning, only to report the scores of the baseline, the default XGBoost and the tuned model.
 - **Training-serving parity**: the API recomputes the features derived in the dbt mart, and a test checks on all 7,043 customers that both computations match.
 - **Shared code in a package**: notebooks, scripts and the API import the same configuration and preprocessing.
 
